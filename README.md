@@ -1,4 +1,5 @@
 # Replay supplement for Strong-coupling suppression of electronic pair order in the Holstein model, uniformly in phonon frequency and without a hopping cutoff
+Research record: [Strong-coupling suppression of electronic pair order in the Holstein model, uniformly in phonon frequency and without a hopping cutoff](https://supermatics.io/research/holstein-strong-coupling-pair-bound).
 
 Davis Rens, SuperMatics Inc. ([ORCID](https://orcid.org/0000-0001-5839-5197)).
 

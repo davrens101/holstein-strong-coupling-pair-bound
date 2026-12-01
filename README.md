@@ -1,3 +1,7 @@
+Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/holstein-strong-coupling-pair-bound; archived copy with full history. Licence unchanged.
+
+Zenodo: <https://doi.org/10.5281/zenodo.24380128>
+
 # Replay supplement for Strong-coupling suppression of electronic pair order in the Holstein model, uniformly in phonon frequency and without a hopping cutoff
 
 This paper proves exponential decay of equal-time on-site electron-pair correlations in the original spinful square-lattice Holstein model. The bound holds for every positive phonon frequency and every real common chemical potential on periodic tori when $\beta t^2/U\le2^{-27}$, with no separate cutoff on $t/U$. It implies a temperature ceiling for thermodynamic nonexponential pair order, while the canonical result applies only to the stated thermodynamic limits. These are mathematical upper bounds, not measurements or material predictions.

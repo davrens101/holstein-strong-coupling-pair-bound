@@ -3,6 +3,9 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[hidelinks,pdfusetitle]{hyperref}
 \usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
 \newcommand{\DOI}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -19,20 +22,54 @@
 \newcommand{\Nodd}{N_{\mathrm{odd}}}
 \newcommand{\Trph}{\Tr_{\mathrm{ph},0}}
 \title{Strong-coupling suppression of electronic pair order in the Holstein model, uniformly in phonon frequency and without a hopping cutoff}
-\author{Davis Rens\\SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\author{Davis Rens\\
+\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\
+% AFFILIATION: confirm with Davis at submission
+SuperMatics Inc.\\
+\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
 \date{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For the original spinful square-lattice Holstein model, we prove exponential decay of equal-time on-site electronic pair correlations at strong coupling, uniformly over every positive phonon frequency. With $U=F^2/K$, the only hypothesis is $\beta t^2/U\le 2^{-27}$; no separate restriction on $t/U$ is imposed. At distinct sites the bound is
-\[
- \bigl|\langle\Deltaop_x^\dagger\Deltaop_y\rangle\bigr|
- \le \frac{240}{59}\left(\frac{5}{64}\right)^{d(x,y)},
- \qquad \Deltaop_x=c_{x\downarrow}c_{x\uparrow},
-\]
-so pair order requires $k_BT\le 2^{27}t^2/U$. The argument keeps the full oscillator history in each connected spatial support. After the atomic attraction is extracted, the exact normalized phonon factor is a contraction, independent of the phonon frequency. The hopping majorant is then controlled edge by edge by an exact sum-of-squares estimate on the sixteen-state bond Fock space, valid in every particle-number sector and for arbitrarily large hopping. This makes a signless finite-dimensional electronic trace available for every all-order support, and a hard-core polymer expansion controls its deletion ratio. The result also transfers to thermodynamic canonical limits at interior density and to balanced separately fixed spin sectors. The estimates are deliberately conservative and do not assert a finite-volume canonical bound, an SSH result, or an experimental transition temperature.
+We prove exponential decay of equal-time on-site electronic pair correlations in the original spinful square-lattice Holstein model. If $U=F^2/K$ and $\beta t^2/U\le2^{-27}$, then for distinct sites the correlation is bounded by $\frac{240}{59}(\frac{5}{64})^{d(x,y)}$. The result holds for every positive phonon frequency, every real common chemical potential, and periodic tori of side at least four, with no separate restriction on $t/U$. It implies a thermodynamic pair-order temperature ceiling of $2^{27}t^2/U$. The proof keeps the oscillator history, uses a frequency-independent contraction and an exact bond-space estimate, then sums connected spatial supports. Canonical transfer is proved only for the stated thermodynamic limits. This is a mathematical upper bound, not a measured transition or material prediction.
 \end{abstract}
+
+
+\section{Overview}
+
+Local electron--phonon attraction can favor local pairing, while hopping lets pairs move and compete with long-distance order. This paper asks whether equal-time on-site pair correlations remain long-ranged in the original spinful square-lattice Holstein model at strong coupling. Here $t$ is the hopping amplitude, $U=F^2/K$ is the induced attraction scale, $\beta=(k_BT)^{-1}$, and $\Omega>0$ is the phonon frequency.
+
+Under $\beta t^2/U\le2^{-27}$, the paper proves that the pair correlation between distinct sites falls exponentially with their graph distance. The bound is uniform in the positive phonon frequency, real common chemical potential, and torus volume; it imposes no separate cutoff on $t/U$. The temperature statement concerns thermodynamic nonexponential correlations. Canonical transfer applies to translation-invariant thermodynamic limits at interior total density and balanced interior spin densities, not to finite-volume canonical states.
+
+The proof retains the complete oscillator history rather than replacing the model by an effective electronic one. After the atomic attraction is separated, the remaining normalized phonon factor is at most one. An exact estimate on the sixteen-state Fock space of a single bond then controls hopping on every connected support. A spatial polymer expansion turns that support bound into exponential decay; a separate pressure argument gives the qualified canonical limits. The path is summarized in Fig.~\ref{fig:proof-map}.
+
+The result is an upper bound for this model, not a prediction of an actual transition temperature, a material prediction, or a measurement. It does not establish a result for bond-SSH coupling, imbalanced separately fixed spin sectors, finite-volume canonical correlations, unrestricted Yang-matrix order, or a ceiling linear in $\Omega$; the constants are not claimed optimal.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{0.27\linewidth}p{0.34\linewidth}p{0.12\linewidth}p{0.19\linewidth}@{}}
+\toprule
+Result & Conditions & Status & Where \\
+\midrule
+Pair clustering & $\beta t^2/U\le2^{-27}$; $\Omega>0$; no $t/U$ cutoff & proved & Theorem~\ref{thm:main} \\
+Pair-order temperature scale & Thermodynamic nonexponential pair correlations & proved & Corollary~\ref{cor:temperature} \\
+Canonical transfer & Interior density; thermodynamic limits only & proved & Corollary~\ref{cor:canonical} \\
+Finite arithmetic witnesses & Exact and interval checks only; analytic arguments are not formalized & certified & Supporting material \\
+Ceiling linear in $\Omega$ & Not established here & open & Appendix~\ref{app:details} \\
+\bottomrule
+\end{tabular}
+\caption{Results at a glance. Status labels preserve the scope stated in the manuscript.}
+\label{tab:results}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/proof-map.pdf}
+\caption{Proof map for the grand-canonical pair-decay bound. The canonical pressure transfer is a separate argument detailed in Appendix A; this schematic contains no measurement data. Source: \protect\path{paper/figures/generate_figures.py}.}
+\label{fig:proof-map}
+\end{figure}
 
 \section{Model and theorem}
 
@@ -75,15 +112,40 @@ For pair order defined by thermodynamic nonexponential correlations of the on-si
 \begin{corollary}[Canonical thermodynamic limits]\label{cor:canonical}
 Under the same hypothesis \eqref{eq:hypotheses}, at every interior total density $n\in(0,2)$ the bound of Theorem~\ref{thm:main} holds for each translation-invariant thermodynamic limit of periodic canonical states with $N/|\Lambda|\to n$. It also holds for balanced separately fixed spin sectors with $N_\uparrow/|\Lambda|$ and $N_\downarrow/|\Lambda|$ tending to the same value in $(0,1)$. These are thermodynamic-limit statements. No uniform finite-volume canonical estimate is asserted.
 \end{corollary}
+\section{Proof sketch and limitations}
 
-\section{Context and scope}
+The Lang--Firsov displacement makes the on-site attraction explicit while carrying the full oscillator path through the expansion. Once that atomic weight is separated, the remaining normalized oscillator trace is a contraction, for every $\Omega>0$. A finite-dimensional estimate on each physical bond controls the signless hopping majorant by the singly occupied states plus a quadratic term. Summing this estimate over a connected support gives a positive electronic trace bound. The hard-core polymer expansion then controls the partition-function deletion ratio; a pair insertion at two distinct sites must lie in a connected support spanning their distance. The resulting geometric sum gives Theorem~\ref{thm:main}. The bond calculation, oscillator identity, polymer estimates, and canonical pressure argument are in Appendix~\ref{app:details}.
+
+Figure~\ref{fig:pair-bound} plots the theorem's distance-dependent upper bound at integer separations. It is a direct evaluation of the exact expression, not a fit or an empirical correlation measurement.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/pair-bound.pdf}
+\caption{Exact bound $Aq^d$ from Eq.~\eqref{eq:mainbound}, with $A=240/59$, $q=5/64$, and integer distance $d=1,\ldots,8$, under $\beta t^2/U\le2^{-27}$. Source: \protect\path{paper/main.tex}, Eq.~\eqref{eq:mainbound}. This plots the proven upper bound, not a measurement.}
+\label{fig:pair-bound}
+\end{figure}
+
+The theorem covers the original spinful square-lattice Holstein Hamiltonian on periodic tori of side at least four, with a common real chemical potential and any positive phonon frequency. Uniformity as $\Omega\downarrow0$ is through positive frequencies; there is no statement at $\Omega=0$. The canonical conclusion is only for the thermodynamic limits stated in Corollary~\ref{cor:canonical}. The paper does not prove a bond-SSH result, a result for imbalanced separately fixed spin sectors or unrestricted Yang-matrix order, a uniform finite-volume canonical estimate, a ceiling linear in $\Omega$, or optimal constants. No measured transition temperature or material prediction is asserted.
+
+
+\section*{Supporting material and disclosure}
+The finite arithmetic replay is \path{replay/replay.py}, a byte-exact copy of the replay that accompanies the proof of Theorem~\ref{thm:main}. Its SHA-256 digest, pinned in \path{replay/SOURCE-PINS.json}, is
+\begin{center}
+\small\texttt{95cea47ff327c5abbfa1b4251bddb9eae7e8bc7c041d312ba7aeae51620027ed}.
+\end{center}
+Its default run and its \path{--all-mutants} run both exit with status zero; the latter rejects each of 27 deliberately corrupted variants. The replay checks finite exact and interval witnesses, including the sixteen-state bond algebra and the sector decompositions behind Lemma~\ref{lem:form}, the square-completion identity, the rational enclosures, and the explicit cluster constants. It does not formalize the oscillator trace identity, the infinite-volume cluster expansion, or the canonical pressure argument. No empirical data or simulation results are used. Independent proof reviews were carried out by separate AI agents. This preprint has not been peer reviewed. AI agents generated proofs, certificates, code, and manuscript drafts and edits under D. Rens' direction and review.
+
+\appendix
+\section{Detailed proofs and derivations}\label{app:details}
+
+\subsection{Context and scope}
 The Holstein model is the standard local electron-phonon model introduced in the study of polaron motion \cite{holstein}. The displacement used below is the Lang-Firsov transformation \cite{langfirsov}. Our proof concerns correlations of the original electron operators after undoing that unitary; it is not a statement about a projected pair model.
 
 Ueltschi's Theorem 3.1 proves uniqueness and exponential clustering for the repulsive spinful Hubbard model in its low-temperature domain D2, which includes the regime of small $\beta t^2/\Delta$ and small $t/\Delta$, where $\Delta=\min\{\mu,U-\mu\}$ and $0<\mu<U$. The same theorem also has a high-temperature domain D1 \cite{uelschiHubbard}. On a bipartite lattice at particle-hole-symmetric half filling, a partial particle-hole transformation on one spin maps the attractive Hubbard model to the half-filled repulsive model and maps the on-site pair field to staggered transverse spin. Thus pair clustering at the $t^2/U$ scale is already known for the attractive Hubbard model at half filling. The high-frequency Holstein limit is the attractive Hubbard model, but at finite phonon frequency the oscillator remains part of the problem. Our estimate treats the original unbounded oscillator space, is uniform in $\Omega$ down to $\Omega\downarrow0$, and needs no restriction on real $\mu$; by contrast, the quoted Hubbard domain requires $0<\mu<U$ and becomes increasingly restrictive as $\mu$ approaches its endpoints. General quantum-lattice Gibbs-state and correlation-cluster methods give useful mathematical context \cite{fruhlich,uelschiCorrelations}. Quantum Pirogov-Sinai theory establishes low-temperature phase diagrams for quantum perturbations of classical spin systems, including fermionic systems, rather than this pair-correlation theorem \cite{dff,bku,bkfermion}. For electron-phonon models, the checked arXiv preprint by Macris and Piguet proves charge-density-wave and phonon order for a modified spinless Holstein model with a curved optical branch. Its equivalence to the published journal version cited here has not been independently verified, and it concerns a different order parameter \cite{macris}. Freericks derives a fourth-order effective pseudospin description and mean-field transition estimates for attractive Holstein and Hubbard models, under a phonon-ground-state regime that requires $T_c\ll\Omega$ \cite{freericks}. The abstract-polymer criterion used here is due to Koteck\'y and Preiss \cite{kp}.
 
 The distinction within the works examined is an inference, not a global priority claim: an exponential bound on the electronic pair correlation for the original spinful Holstein model, with constants uniform in $\Omega$. The comparison used full texts of the Hubbard, intermediate-temperature, and strong-coupling papers cited above, and the Macris--Piguet arXiv preprint. Equivalence of that preprint to the published journal version was not independently checked. The remaining related polymer and correlation literature was assessed from metadata and abstracts.
 
-\section{Lang-Firsov representation and the oscillator contraction}
+\subsection{Lang-Firsov representation and the oscillator contraction}
 
 Let $a_x$ be the oscillator annihilation operator and $\alpha^2=U/(2\Omega)$. Applying the on-site Lang-Firsov unitary to \eqref{eq:hamiltonian}, and omitting the oscillator zero-point constant, gives an atomic part
 \begin{equation}\label{eq:atomic}
@@ -144,7 +206,7 @@ The estimate is uniform in frequency. The kernel $K_\beta$ is positive and has m
 
 A closed Fock trajectory has neutral jumps at each site. Physical pair insertions at time zero are included among those jumps. Since the displacement trace factorizes over sites, all oscillator cross-actions and all shared-site occupation histories remain inside the connected spatial support on which they occur. No factorization in time is used.
 
-\section{A finite electronic majorant for every support}
+\subsection{A finite electronic majorant for every support}
 
 For a nonempty physical edge set $E$, let $S_E$ be its endpoint set, $v=|S_E|$, and $k=|E|$. On the electronic occupation basis, with local states empty, up, down, and double, form a real symmetric nonnegative matrix $B_E$ by replacing each legal directed spin hop on an edge by the matrix entry $1$ and removing its CAR sign. Different legal hops have different destinations, so $B_E=\sum_{e\in E}B_e$, where $B_e$ is the matrix built in the same way from the single edge $e$ and acting as the identity on all other sites. The matrix is a bookkeeping majorant, not a physical Hamiltonian. Write
 \[
@@ -247,7 +309,7 @@ This controls complete supports at all orders. It contains no short-time restric
 
 An earlier form of this argument split $B_E$ into pair-creation, pair-annihilation and propagation parts; the first two obeyed an estimate like \eqref{eq:form} for every $g>0$, but the propagation part satisfied only the linear bound $gB_0\le8g\Nodd$ on the square lattice, whose absorption demanded $g/U\le1/64$ and hence, at $g=2^{15}t$, the cutoff $t/U\le2^{-21}$ (with $\beta t^2/U\le2^{-38}$, the amplitude $18432/2021$, and the fugacity cap $e$ in place of the present $5/4$).
 
-\section{Spatial polymers and the deletion estimate}
+\subsection{Spatial polymers and the deletion estimate}
 
 Group the Dyson series by the distinct physical bond labels it uses. Each connected component has connected edge support and becomes a polymer $\gamma$ with vertex support $S_\gamma$. Two polymers are compatible exactly when their vertex supports are disjoint. Components on disjoint supports have independent atomic traces and oscillators; their operators are fermion-even and commute. Summing over the chronological shuffles of disconnected components therefore gives the exact hard-core gas
 \[
@@ -295,7 +357,7 @@ For distinct $x,y$, a connected marked component containing only one of the pair
 \end{align*}
 This proves Theorem~\ref{thm:main}. At fixed positive distance the constants are uniform in volume and chemical potential. The on-site diagonal pair expectation is at most one, and the off-site row sum is uniformly finite since each distance shell on the square lattice has at most $4d$ sites.
 
-\section{Canonical transfer by a real pair source}
+\subsection{Canonical transfer by a real pair source}
 
 A canonical conclusion does not follow by simply dividing a finite-volume canonical numerator by a grand-canonical partition function. We instead use a number-conserving source and a thermodynamic pressure argument. Fix a nonzero displacement $r$ and phase $\theta$, and define
 \begin{equation}\label{eq:source}
@@ -343,7 +405,7 @@ Since $e^{\beta\mu N}Z_N(\xi)\le Z_{\rm GC}(\xi;\mu)$ for real $\xi$, equations 
 \]
 First take the thermodynamic limit at fixed $\xi$, then let $\xi\downarrow0$, and vary $\theta$. This proves Corollary~\ref{cor:canonical} for total-number and balanced separately fixed spin-number limits. The transfer is only after the thermodynamic limit; it is not a finite-volume canonical estimate.
 
-\section{Comparison and limitations}
+\subsection{Comparison and limitations}
 
 The strong-coupling ceiling of Theorem~\ref{thm:main} is $2^{27}t^2/U$. At $t/U=2^{-30}$ and $\Omega=U$ it equals $2^{-33}U$. As an elementary comparator, the bounded-bond expansion with bond norm at most $2t$ gives $|w(E)|\le(e^{2\beta t}-1)^{|E|}$. If $\beta t\le1/1024$, then $e^{2\beta t}-1\le1/511$, and its square-lattice site budget is at most $3(48/511)/(1-48/511)=144/463<1$. The same deletion argument therefore gives the original-model bare-hopping bound $k_BT_{\rm pair}\le1024t$. The bounded-bond activity inequality follows from trace H\"older applied to the atomic heat factors and bounded insertions, followed by the chronological simplex and multiplicity sum. This comparison does not reuse the form estimate or the quadratic-support bound. It is the elementary bare-hopping bound that the same deletion argument yields, not a known physical transition temperature. At $t/U=2^{-30}$ it equals $1024t=2^{-20}U$, which is $2^{13}=8192$ times larger than the strong-coupling ceiling. The two bounds cross where $2^{27}x^2=2^{10}x$, that is at $x=t/U=2^{-17}$. Below that value the strong-coupling ceiling is the smaller one. Above it the bare-hopping comparator is smaller, although Theorem~\ref{thm:main} remains valid there.
 
@@ -387,13 +449,6 @@ Keeping the $k=0$ term proves
 These lower bounds diverge as $m\to\infty$ at fixed $t,U>0$ and fixed $\delta$, with $\Omega=U/(m+\delta)$. They concern the selected excited block and ordinary operator norm, not every thermally weighted local resummation. The polymer argument above avoids inverse gaps by controlling complete connected supports.
 
 The scope is deliberately narrow. There is no theorem here for bond-SSH coupling, imbalanced separately fixed spin sectors, or uniform finite-volume canonical correlations. We do not bound unrestricted Yang-matrix order, prove a ceiling linear in $\Omega$, or claim optimized constants. The result is a mathematical upper bound, not a measured superconducting transition temperature. No material prediction, synthesis, or experimental superconducting transition is claimed.
-
-\section*{Supporting material and disclosure}
-The finite arithmetic replay is \path{replay/replay.py}, a byte-exact copy of the replay that accompanies the proof of Theorem~\ref{thm:main}. Its SHA-256 digest, pinned in \path{replay/SOURCE-PINS.json}, is
-\begin{center}
-\small\texttt{95cea47ff327c5abbfa1b4251bddb9eae7e8bc7c041d312ba7aeae51620027ed}.
-\end{center}
-Its default run and its \path{--all-mutants} run both exit with status zero; the latter rejects each of 27 deliberately corrupted variants. The replay checks finite exact and interval witnesses, including the sixteen-state bond algebra and the sector decompositions behind Lemma~\ref{lem:form}, the square-completion identity, the rational enclosures, and the explicit cluster constants. It does not formalize the oscillator trace identity, the infinite-volume cluster expansion, or the canonical pressure argument. No empirical data or simulation results are used. Independent proof reviews were carried out by separate AI agents. This preprint has not been peer reviewed. AI agents generated proofs, certificates, code, and manuscript drafts and edits under D. Rens' direction and review.
 
 \ifstaged{\LINEARFOURDOI}{\par\noindent Article DOI: \expandafter\DOI\expandafter{\LINEARFOURDOI}}{}
 \ifstaged{\LINEARFOURSUPPDOI}{\par\noindent Supplement DOI: \expandafter\DOI\expandafter{\LINEARFOURSUPPDOI}}{}

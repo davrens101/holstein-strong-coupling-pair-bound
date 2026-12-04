@@ -7,18 +7,18 @@ license: Apache-2.0
 authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: SuperMatics Inc.
+    affiliation: SuperMatics (acquired 2026)
     orcid: "https://orcid.org/0000-0001-5839-5197"
 doi: "10.5281/zenodo.24380140"
-url: https://supermatics.io/research/holstein-strong-coupling-pair-bound
-repository-code: "https://github.com/SuperMatics-Inc/holstein-strong-coupling-pair-bound"
+url: https://doi.org/10.5281/zenodo.24380128
+repository-code: "https://github.com/davrens101/holstein-strong-coupling-pair-bound"
 preferred-citation:
   type: article
   title: "Strong-coupling suppression of electronic pair order in the Holstein model, uniformly in phonon frequency and without a hopping cutoff"
   authors:
     - family-names: Rens
       given-names: Davis
-      affiliation: SuperMatics Inc.
+      affiliation: SuperMatics (acquired 2026)
       orcid: "https://orcid.org/0000-0001-5839-5197"
   doi: "10.5281/zenodo.24380128"
   year: 2026

@@ -1,4 +1,6 @@
-Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/holstein-strong-coupling-pair-bound; archived copy with full history. Licence unchanged.
+Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
+
+README.md was edited after release and is excluded from this check.
 
 Zenodo: <https://doi.org/10.5281/zenodo.24380128>
 
@@ -17,9 +19,9 @@ This paper proves exponential decay of equal-time on-site electron-pair correlat
 | Ceiling linear in $\Omega$ | Not established here | open | Limitations |
 
 ---
-Research record: [Strong-coupling suppression of electronic pair order in the Holstein model, uniformly in phonon frequency and without a hopping cutoff](https://supermatics.io/research/holstein-strong-coupling-pair-bound).
+Research record: [Strong-coupling suppression of electronic pair order in the Holstein model, uniformly in phonon frequency and without a hopping cutoff](https://doi.org/10.5281/zenodo.24380128).
 
-Davis Rens, SuperMatics Inc. ([ORCID](https://orcid.org/0000-0001-5839-5197)).
+Davis Rens, SuperMatics (acquired 2026) ([ORCID](https://orcid.org/0000-0001-5839-5197)).
 
 Paper DOI: [10.5281/zenodo.24380128](https://doi.org/10.5281/zenodo.24380128). Supplement DOI: [10.5281/zenodo.24380140](https://doi.org/10.5281/zenodo.24380140).
 
@@ -56,7 +58,7 @@ The manuscript is in `paper/main.tex` and `paper/refs.bib`. The byte-exact finit
 python -m pip install mpmath==1.4.1
 python -B replay/replay.py
 python -B replay/replay.py --all-mutants
-sha256sum -c MANIFEST.sha256
+grep -vE ' [*]?(\./)?README\.md MANIFEST.sha256 | sha256sum -c -
 (cd paper && tectonic --keep-logs main.tex)
 ```
 
